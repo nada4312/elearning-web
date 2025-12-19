@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reset Password</title>
+    <link rel="stylesheet" href="reset.css">
+    <style>
+        .input-error {
+            border: 2px solid red;
+        }
+        .logo {
+            display: block;
+            margin: 0 auto 20px auto;
+            max-width: 150px;
+        }
+        /* Navbar Styles */
+        .navbar {
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .navbar .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0;
+            max-width: none;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+        .nav-links li a:hover {
+            color: #ffd447;
+        }
+    </style>
+</head>
+<body>
+
+    
+
+<div class="container">
+
+    <p class="description">
+        To reset your password, submit your username or your email address below.
+        If we can find you in the database, an email will be sent to your email address,
+        with instructions how to get access again.
+    </p>
+
+    <h2>Search by username</h2>
+    <label>Username</label>
+    <input type="text" class="input" id="usernameInput">
+    <button class="btn" id="usernameBtn">Search</button>
+
+    <hr>
+
+    <h2>Search by email address</h2>
+    <label>Email address</label>
+    <input type="email" class="input" id="emailInput">
+    <button class="btn" id="emailBtn">Search</button>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="reset.js"></script>
+</body>
+</html>

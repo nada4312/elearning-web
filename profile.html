@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="home.html" class="logo" style="text-decoration: none; color: white;">Greenwich</a>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="html elearning.html">Courses</a></li>
+            <li><a href="index.html" id="loginLogoutLink">Login</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+<div class="header">
+    <div class="profile-icon" id="initials">--</div>
+    <h2 id="username">User Profile</h2>
+    <div style="margin-top: 20px;">
+        <a href="dashboard.html" class="btn" style="margin-right: 10px;">Dashboard</a>
+        <a href="html elearning.html" class="btn">My Courses</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <div class="title">User Details</div>
+        <p><span class="label">Email:</span> <span id="email"></span></p>
+        <p><span class="label">Country:</span> Egypt</span></p>
+        <p><span class="label">Timezone:</span> Africa/Cairo</p>
+    </div>
+
+    <div class="card">
+        <div class="title">Login Activity</div>
+        <p><span class="label">First access to site:</span> <span id="firstAccess"></span></p>
+        <p><span class="label">Last access to site:</span> <span id="lastAccess"></span></p>
+    </div>
+
+</div>
+
+<script src="navbar.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

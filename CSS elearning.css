@@ -1,0 +1,161 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  color: white;
+  height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+}
+
+.nav-links li {
+  margin-left: 25px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+}
+
+.nav-links a:hover {
+  color: #ffcc00;
+}
+
+
+/* Main container */
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 140px auto 30px; /* pushes content below fixed header */
+}
+
+h1 { 
+  font-size: 30px; 
+  margin-bottom: 6px; 
+}
+
+.subtext { 
+  color: #6b7280; 
+  margin-bottom: 18px; 
+}
+
+/* Filters */
+.filters { 
+  display:flex; 
+  gap:10px; 
+  align-items:center; 
+  margin-bottom:20px; 
+}
+
+.filters select, 
+.filters input {
+  padding: 9px 12px; 
+  border-radius: 8px; 
+  border: 1px solid #d1d5db; 
+  background: #fff; 
+  min-width:120px;
+}
+
+.filters input { 
+  flex:1; 
+}
+
+/* Grid */
+.course-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Course Card */
+.course-card {
+  background:#fff;
+  border-radius: 16px;
+  overflow:hidden;
+  box-shadow: 0 6px 14px rgba(15,23,42,0.06);
+  transition: transform .22s ease, box-shadow .22s ease;
+  display:flex; 
+  flex-direction:column;
+}
+
+.course-card:hover { 
+  transform: translateY(-6px); 
+  box-shadow: 0 12px 30px rgba(15,23,42,0.12); 
+}
+
+/* Course Banner */
+.course-banner {
+  height:140px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 16px 16px 0 0; 
+}
+.course-banner.web {
+  background-image: url("web-bg.jpg");
+}
+.course-banner.ds {
+  background-image: url("download.jpg");
+}
+
+.course-banner.eng {
+  background-image: url("english.jpg");
+}
+
+
+
+@keyframes shimmer { 
+  0%{ background-position:0% 50% } 
+  50%{ background-position:100% 50% } 
+  100%{ background-position:0% 50% } 
+}
+
+/* Different colors per course */
+.course-banner.web  { background: linear-gradient(); }
+.course-banner.ds   { background: linear-gradient(); }
+.course-banner.eng  { background: linear-gradient(); }
+
+
+/* Course Info */
+.course-info { 
+  padding:16px 18px; 
+  flex:1; 
+  display:flex; 
+  flex-direction:column; 
+  justify-content:space-between; 
+}
+
+.course-title { 
+  font-size:17px; 
+  font-weight:700; 
+  color:#0f172a; 
+  margin-bottom:6px;
+}
+
+.course-faculty { 
+  font-size:13.5px; 
+  color:#6b7280; 
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="home.html" class="logo" style="text-decoration: none; color: white;">Greenwich</a>
+        <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a class="active" href="html elearning.html">Courses</a></li>
+        <li><a href="index.html" id="loginLogoutLink">Login</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</div>
+
+<!-- HEADER -->
+<header class="header course-bg web-bg">
+    <a href="html elearning.html" style="position: absolute; top: 20px; left: 20px; color: white; text-decoration: none; font-size: 18px; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 8px; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(0,0,0,0.5)'" onmouseout="this.style.background='rgba(0,0,0,0.3)'">← Back to Courses</a>
+    <h1>Web Development</h1>
+    <p>HTML • CSS • JavaScript • Responsive Web Design • UI/UX</p>
+</header>
+
+<!-- COURSE CONTENT -->
+<section class="course-content">
+
+    <div class="content-card">
+        <h3>Lectures</h3>
+        <ul id="lecture-list"> 
+            <li><a href="materials/lec1-283.pptx" target="_blank"> lecture 1:Intro to CSS</a></li>
+            <li><a href="materials/Lec02- HTML.pptx" target="_blank"> lecture 2:Intro to CSS</a></li>
+            <li><a href="materials/lec03-CSS.pptx" target="_blank"> lecture 3:Flexbox & Grid</a></li>
+            <li><a href="materials/lec4- JavaScript I.pptx" target="_blank"> lecture 4:JavaScript Basics</a></li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Tutorials</h3>
+        <ul id="tutorials">
+            <li><a href="materials/tutorial1.pdf" target="_blank"> Tutorial 1:Building your first webpage</a></li>
+            <li><a href="materials/tutorial2.pdf" target="_blank"> Tutorial 2:CSS styling practice</a></li>
+            <li><a href="materials/tutorial3.pdf" target="_blank"> Tutorial 3:JavaScript DOM tasks</a></li>
+        </ul> 
+    </div>
+
+    <div class="content-card">
+        <h3>Assignments</h3>
+        <ul id="assignments-list">
+            <li><a href="materials/Assignment 1 (1).pdf" target="_blank"> Assignment 2:CSS website</a></li>
+            <li><a href="materials/Assignment 2 (1).pdf" target="_blank"> Assignment 2:CSS website</a></li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Exams</h3>
+        <ul id="exams-list">
+            <!-- Exams will be added here -->
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Coursework</h3>
+        <ul id="coursework-list">
+            <li><a href="materials/project283.pdf" target="_blank"> Final Project:Build a complete website</a></li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- Add Material Section - Integrated -->
+<section class="course-content">
+    <div class="add-material-box">
+    <h3>Add New Material</h3>
+    <select id="material-type">
+        <option value="lecture-list">Lecture</option>
+        <option value="tutorials">Tutorial</option>
+        <option value="assignments-list">Assignment</option>
+        <option value="exams-list">Exam</option>
+        <option value="coursework-list">Coursework</option>
+    </select>
+    
+
+<input type="text" id="material-title" placeholder="Title (e.g., Lecture 5: CSS Animations)">
+<input type="file" id="material-file" accept=".pdf,.ppt,.pptx,.docx">
+
+
+    <button onclick="addMaterial()">Add</button>
+    </div>
+</section>
+
+<script>
+    // Role-based access control
+    (function() {
+        const userType = localStorage.getItem("userType");
+        const addMaterialBox = document.querySelector(".add-material-box");
+        
+        // If user is a student, hide the add material box and remove delete buttons
+        if (userType === "student") {
+            if (addMaterialBox) {
+                addMaterialBox.style.display = "none";
+            }
+            
+            // Remove all existing delete buttons
+            const deleteButtons = document.querySelectorAll(".content-card button");
+            deleteButtons.forEach(button => {
+                if (button.textContent === "Delete") {
+                    button.remove();
+                }
+            });
+        }
+    })();
+
+    function addMaterial() {
+        // Check if user is student - prevent adding materials
+        const currentUserType = localStorage.getItem("userType");
+        if (currentUserType === "student") {
+            return;
+        }
+        const type = document.getElementById("material-type").value;
+        const title = document.getElementById("material-title").value;
+        const fileInput = document.getElementById("material-file");
+    
+        if (title === "") {
+        return;
+    }
+
+    if (fileInput.files.length === 0) {
+        return;
+    }
+    const file = fileInput.files[0];
+    const fileURL = URL.createObjectURL(file); 
+    
+        const ul = document.getElementById(type);
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+    
+        a.href = fileURL;
+        a.textContent = " " + title;
+        a.target = "_blank";
+    
+    // Only add delete button if user is staff
+    if (currentUserType !== "student") {
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.style.marginLeft = "10px";
+        del.style.background = "blue";
+        del.style.color = "white";
+        del.style.border = "none";
+        del.style.padding = "3px 8px";
+        del.style.cursor = "pointer";
+
+        del.onclick = function () {
+            li.remove();
+        };
+        li.appendChild(del);
+    }
+        li.appendChild(a);
+        ul.appendChild(li);
+    
+        document.getElementById("material-title").value = "";
+        fileInput.value = "";
+    }
+    </script>
+    <script>
+        // Function to add delete buttons to any <li> inside a given list
+        function addDeleteButtonsToExisting(ulId) {
+            const userType = localStorage.getItem("userType");
+            
+            // Don't add delete buttons for students
+            if (userType === "student") {
+                return;
+            }
+            
+            const ul = document.getElementById(ulId);
+            const items = ul.getElementsByTagName("li");
+        
+            for (let i = 0; i < items.length; i++) {
+                // Skip if button already exists
+                if (!items[i].querySelector("button")) {
+                    const del = document.createElement("button");
+                    del.textContent = "Delete";
+                    del.style.marginLeft = "10px";
+                    del.style.background = "blue";
+                    del.style.color = "white";
+                    del.style.border = "none";
+                    del.style.padding = "3px 8px";
+                    del.style.cursor = "pointer";
+        
+                    del.onclick = function () {
+                        items[i].remove();
+                    };
+        
+                    items[i].appendChild(del);
+                }
+            }
+        }
+        
+        // Add delete buttons to all categories (only for staff)
+        addDeleteButtonsToExisting("lecture-list");
+        addDeleteButtonsToExisting("tutorials");
+        addDeleteButtonsToExisting("assignments-list");
+        addDeleteButtonsToExisting("exams-list");
+        addDeleteButtonsToExisting("coursework-list");
+        </script>
+        <script src="navbar.js"></script>
+        
+    
+
+</body>
+</html>

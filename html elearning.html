@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses</title>
+
+    <!-- FIXED CSS PATH -->
+    <link rel="stylesheet" href="CSS elearning.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="home.html" class="logo" style="text-decoration: none; color: white;">Greenwich</a>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="html elearning.html">Courses</a></li>
+            <li><a href="index.html" id="loginLogoutLink">Login</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main container -->
+    <div class="container">
+        <h1>My Courses</h1>
+        <div class="subtext">Course overview</div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <select>
+                <option>All</option>
+            </select>
+            <input type="text" placeholder="Search courses...">
+            <select>
+                <option>Sort by course name</option>
+                <option>Newest</option>
+                <option>Oldest</option>
+            </select>
+        </div>
+
+        <!-- Course Grid -->
+        <div class="course-grid">
+
+            <div class="course-card" data-page="web.html">
+                <div class="course-banner web"></div>
+                <div class="course-info">
+                    <a href="web.html"><div class="course-title">Web Programming (CS 283)</div></a>
+                    <div class="course-faculty">Faculty Of Computer Science</div>
+                </div>
+            </div>
+            
+            
+            
+
+            <div class="course-card">
+                <div class="course-banner ds"></div>
+                <div class="course-info">
+                   <a href ="data-structure.html"><div class="course-title">Data Structure (CS 213)</div></a> 
+                    <div class="course-faculty">Faculty Of Computer Science</div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="course-banner eng"></div>
+                <div class="course-info">
+                   <a href="english.html"> <div class="course-title">English for Research Writing Purposes (ENG201)</div></a>
+                    <div class="course-faculty">faculty of computer science</div>
+                </div>
+            </div>
+
+           
+
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="navbar.js"></script>
+    <script src="Untitled-1.js"></script>
+    
+</body>
+</html>

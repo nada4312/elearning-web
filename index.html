@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+        .error {
+            border: 2px solid red;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="box">
+        <img src="logo1.png" class="login-logo" alt="University Logo">
+
+        <input
+            type="text"
+            id="idInput"
+            placeholder="ID Number"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+        >
+
+        <input type="password" id="passInput" placeholder="Password">
+
+        <div class="user-type-selection">
+            <label class="user-type-label">Login as:</label>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="userType" value="student" checked>
+                    <span>Student</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="userType" value="staff">
+                    <span>Staff</span>
+                </label>
+            </div>
+        </div>
+
+        <button id="loginBtn">Log In</button>
+
+        <a href="reset.html" class="lost">Lost password?</a>
+        <a href="register.html" class="lost" style="display: block; margin-top: 10px;">Don't have an account? Register here</a>
+
+        <div class="info">
+            <h3>Is this your first time here?</h3>
+            <p>You are not able to log in unless registered by an administrator.</p>
+            <p>If you want to create an account, send your data (username, ID number) to:</p>
+            <p class="email">elearning@Greenwich.edu.eg</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>

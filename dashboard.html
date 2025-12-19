@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="home.html" class="logo" style="text-decoration: none; color: white;">Greenwich</a>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="html elearning.html">Courses</a></li>
+        <li><a href="index.html" id="loginLogoutLink">Login</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+ </nav>
+
+  <main class="container">
+    <section class="welcome">
+      <input type="text" id="courseSearch" placeholder="Search courses…" class="search">
+
+      <div>
+        <h1>Welcome back — here's your learning dashboard</h1>
+        <p>Quick access to the courses you're enrolled in.</p>
+        <div style="margin-top: 20px;">
+          <a href="html elearning.html" class="btn" style="margin-right: 10px;">View All Courses</a>
+          <a href="profile.html" class="btn">My Profile</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <div class="course-title">Web Programming (CS 283)</div>
+          <div class="course-meta">Intro to HTML, CSS, JavaScript</div>
+          <div class="instructor">Instructor: Dr. Faris el 3asab</div>
+        </div>
+        <div class="course-bottom">
+          <a class="btn" href="web.html">Open Course</a>
+         
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="course-title">Data Structure (CS 213)</div>
+          <div class="course-meta">Arrays, Trees, Graphs</div>
+          <div class="instructor">Instructor: Prof. Khafaga</div>
+        </div>
+        <div class="course-bottom">
+          <a class="btn" href="data-structure.html">Open Course</a>
+         
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="course-title">English for Research Writing (ENG 201)</div>
+          <div class="course-meta">Academic research communication</div>
+          <div class="instructor">Instructor: Dr. Tamer Elgayar</div>
+        </div>
+        <div class="course-bottom">
+          <a class="btn" href="english.html">Open Course</a>
+         
+        </div>
+      </article>
+
+      
+    </section>
+
+    <section class="calendar-section">
+      <h2>Academic Calendar</h2>
+      <div class="calendar">
+        <div class="calendar-header">
+          <button class="prev-month">&lt;</button>
+          <h3>November 2025</h3>
+          <button class="next-month">&gt;</button>
+        </div>
+        <div class="calendar-grid">
+          <div class="day-name">Sun</div>
+          <div class="day-name">Mon</div>
+          <div class="day-name">Tue</div>
+          <div class="day-name">Wed</div>
+          <div class="day-name">Thu</div>
+          <div class="day-name">Fri</div>
+          <div class="day-name">Sat</div>
+          <!-- Days of the month -->
+          <div class="day">1</div>
+          <div class="day">2</div>
+          <div class="day">3</div>
+          <div class="day">4</div>
+          <div class="day">5</div>
+          <div class="day">6</div>
+          <div class="day">7</div>
+          <div class="day">8</div>
+          <div class="day">9</div>
+          <div class="day">10</div>
+          <div class="day">11</div>
+          <div class="day">12</div>
+          <div class="day">13</div>
+          <div class="day">14</div>
+          <div class="day">15</div>
+          <div class="day">16</div>
+          <div class="day">17</div>
+          <div class="day">18</div>
+          <div class="day">19</div>
+          <div class="day">20</div>
+          <div class="day">21</div>
+          <div class="day">22</div>
+          <div class="day">23</div>
+          <div class="day">24</div>
+          <div class="day">25</div>
+          <div class="day">26</div>
+          <div class="day">27</div>
+          <div class="day">28</div>
+          <div class="day">29</div>
+          <div class="day">30</div>
+          <div class="day">31</div>
+          <!-- Add empty cells for alignment if needed -->
+        </div>
+      </div>
+      <div class="events">
+        <h3>Upcoming Events</h3>
+        <ul>
+          <li><strong>Nov 15:</strong> Web Programming Assignment Due</li>
+          <li><strong>Nov 20:</strong> Data Structures Midterm Exam</li>
+          <li><strong>Nov 25:</strong> English Research Writing Workshop</li>
+          <li><strong>Nov 30:</strong> Calculus II Quiz</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="navbar.js"></script>
+  <script>
+    // REAL Dynamic Calendar
+    $(document).ready(function () {
+    
+        // -------------------- SEARCH --------------------
+        $("#courseSearch").on("keyup", function () {
+            let value = $(this).val().toLowerCase();
+            $(".card").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+            });
+        });
+    
+        // ----------------- BUTTON ANIMATION -----------------
+        $(".btn").on("click", function () {
+            $(this).addClass("clicked");
+            setTimeout(() => { $(this).removeClass("clicked"); }, 300);
+        });
+    
+        // -------------------- CALENDAR -----------------------
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+    
+        let today = new Date();
+        let currentMonth = today.getMonth();
+        let currentYear = today.getFullYear();
+    
+        function renderCalendar(month, year) {
+            $(".calendar-grid").empty();
+    
+            // Add day names
+            const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+            dayNames.forEach(name => {
+                $(".calendar-grid").append(`<div class="day-name">${name}</div>`);
+            });
+    
+            // First day of the month (Sun–Sat)
+            let firstDay = new Date(year, month, 1).getDay();
+    
+            // Number of days in the month
+            let daysInMonth = new Date(year, month + 1, 0).getDate();
+    
+            // Add empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                $(".calendar-grid").append(`<div class="empty"></div>`);
+            }
+    
+            // Add actual days
+            for (let day = 1; day <= daysInMonth; day++) {
+                let isToday =
+                    day === today.getDate() &&
+                    month === today.getMonth() &&
+                    year === today.getFullYear();
+    
+                $(".calendar-grid").append(
+                    `<div class="day ${isToday ? "today" : ""}">${day}</div>`
+                );
+            }
+    
+            // Update month title
+            $(".calendar-header h3").text(`${monthNames[month]} ${year}`);
+        }
+    
+        renderCalendar(currentMonth, currentYear);
+    
+        // Previous month
+        $(".prev-month").on("click", function () {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar(currentMonth, currentYear);
+        });
+    
+        // Next month
+        $(".next-month").on("click", function () {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar(currentMonth, currentYear);
+        });
+    
+    });
+    </script>
+    
+
+
+
+</body>
+</html>

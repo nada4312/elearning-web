@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Greenwich University</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+        .error {
+            border: 2px solid red;
+        }
+        .register-box {
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="box register-box">
+        <h2 style="text-align: center; margin-bottom: 20px; color: #1f3d7a;">Create Your Account</h2>
+
+        <input
+            type="text"
+            id="fullName"
+            placeholder="Full Name"
+        >
+
+        <input
+            type="text"
+            id="idNumber"
+            placeholder="ID Number"
+            oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email Address"
+        >
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username"
+        >
+
+        <input 
+            type="password" 
+            id="password" 
+            placeholder="Password"
+        >
+
+        <input 
+            type="password" 
+            id="confirmPassword" 
+            placeholder="Confirm Password"
+        >
+
+        <div class="user-type-selection">
+            <label class="user-type-label">Register as:</label>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="userType" value="student" checked>
+                    <span>Student</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="userType" value="staff">
+                    <span>Staff</span>
+                </label>
+            </div>
+        </div>
+
+        <button id="registerBtn">Register</button>
+
+        <a href="index.html" class="lost">Already have an account? Login here</a>
+
+        <div class="info">
+            <h3>Registration Information</h3>
+            <p>Please fill in all the required information to create your account.</p>
+            <p>After registration, your account will need to be verified by an administrator before you can log in.</p>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>
+
